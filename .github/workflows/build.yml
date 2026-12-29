@@ -1,4 +1,4 @@
-name: Unlimited Parts - ASP.NET CI
+name: Unlimited Parts - ASP.NET CI/CD
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
 
 env:
   BUILD_CONFIGURATION: Release
+  WEBAPP_NAME: pul-yaml-mirea-kenan
 
 jobs:
   build:
@@ -35,3 +36,20 @@ jobs:
         with:
           name: drop
           path: README.md
+
+  deploy:
+    runs-on: self-hosted
+    needs: build
+    environment: production
+    steps:
+      - name: Скачивание артефакта
+        uses: actions/download-artifact@v4
+        with:
+          name: drop
+
+      - name: Развёртывание (имитация)
+        shell: cmd
+        run: |
+          echo "Развёртывание в Azure Web App: %WEBAPP_NAME%..."
+          echo "Подключение к SQL базе данных..."
+          echo "Развёртывание завершено успешно!"
